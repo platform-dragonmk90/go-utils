@@ -1,15 +1,15 @@
-package geoip
+package geolite
 
 import (
 	"github.com/stretchr/testify/assert"
 	"testing"
 )
 
-func TestGeoIp(t *testing.T) {
-	g, err := NewGeoIp()
+func TestGeoLite(t *testing.T) {
+	g, err := NewClient()
 	assert.Nil(t, err)
 
-	ret, err := g.GetAreaFromIP("47.108.149.89")
+	ret, err := g.Query("47.108.149.89")
 	assert.Nil(t, err)
 	assert.Equal(t, ret.Country, "中国")
 	assert.Equal(t, ret.Province, "四川省")
